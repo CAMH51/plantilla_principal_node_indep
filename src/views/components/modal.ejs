@@ -1,0 +1,40 @@
+<%
+  // Valores por defecto si no se pasan
+  const _btnColor = typeof btnColor !== 'undefined' ? btnColor : (typeof color !== 'undefined' ? color : 'bg-guinda-oscuro');
+  const _btnHover = typeof hoverBg !== 'undefined' ? hoverBg : 'hover-bg-guinda-claro';
+  const _btnIcon  = typeof btnIcon !== 'undefined' ? btnIcon : (typeof icon !== 'undefined' ? icon : 'bi-plus-lg');
+  const _mostrarBtn = typeof showButton !== 'undefined' ? showButton : true;
+  const _modalSize = typeof size !== 'undefined' ? size : 'lg';
+  const _headerIcon = typeof headerIcon !== 'undefined' ? headerIcon : _btnIcon;
+  const _subtitle = typeof subtitle !== 'undefined' ? subtitle : '';
+%>
+
+<% if (_mostrarBtn) { %>
+  <button type="button" class="btn btn-modal-trigger <%= _btnColor %> <%= _btnHover %> text-white fw-semibold" data-bs-toggle="dialog" data-bs-target="<%= '#' + modalId %>">
+    <% if (_btnIcon) { %><i class="bi <%= _btnIcon %> me-2"></i><% } %><%= label_btn %>
+  </button>
+<% } %>
+
+<dialog class="dialog dialog-<%= _modalSize %>" id="<%= modalId %>" aria-labelledby="<%= modalId %>Label">
+  <div class="dialog-header">
+    <div class="dialog-title-group">
+      <% if (_headerIcon) { %>
+        <span class="dialog-header-icon" aria-hidden="true">
+          <i class="bi <%= _headerIcon %>"></i>
+        </span>
+      <% } %>
+      <div>
+        <h2 class="dialog-title" id="<%= modalId %>Label"><%= title %></h2>
+        <% if (_subtitle) { %>
+          <p class="dialog-subtitle"><%= _subtitle %></p>
+        <% } %>
+      </div>
+    </div>
+    <button type="button" class="dialog-close-btn" data-bs-dismiss="dialog" aria-label="Cerrar">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+  <div class="dialog-body">
+    <%- include(`../pages/${url}`) %>
+  </div>
+</dialog>

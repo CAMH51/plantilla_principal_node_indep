@@ -1,7 +1,16 @@
 const router = require('express').Router();
 
+router.use('/steps', require('./step.route'));
+
 router.get('/',(req, res)=>{
     res.send('Funcionando correctamente');
-})
+});
+
+router.get('/dashboard', (req, res) =>{
+    res.render('dashboard',{
+        page:'dashboard/index',
+        title:"Dashboard"
+    })
+});
 
 module.exports= router;

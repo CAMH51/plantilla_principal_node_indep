@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head', { title: typeof title !== 'undefined' ? title : 'Dashboard' }) %>
+</head>
+<body>
+    <%- include('./partials/navbar') %>
+    <%- include('./partials/sidebar') %>
+
+        <!-- Overlay móvil -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper" id="mainWrapper">
+        <main class="content-area">
+            <%- include('./pages/' + page ) %>
+        </main>
+        <%- include('./partials/footer') %>
+    </div>
+
+    <!-- Contenedor de notificaciones Toast -->
+    <div id="toastContainer" class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1090;"></div>
+
+   <script src="/assets/js/dashboard.js?v=2" nonce="<%= nonce %>">
+
+    </script>
+</body>
+</html>

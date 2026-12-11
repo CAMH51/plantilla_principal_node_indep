@@ -1,7 +1,7 @@
 const { app } = require('./app');
 const port = process.env.PORT || 3000;
 const {buildLogger} = require('./plugins');
-const sequelize = require('./config/dbPostrgres');
+const { sequelize } = require('./models');
 
 const logger = buildLogger('server.js');
 
@@ -10,7 +10,7 @@ async function startServer(){
     await sequelize.authenticate();
     logger.log('Conexion a la base de datos establecida correctamente.');
 
-    await sequelize.sync({alter: true});
+    await sequelize.sync({alter: false});
     
     app.listen(port, () =>{
         logger.log(`Servidor corriendo en http://localhost:${port}`)

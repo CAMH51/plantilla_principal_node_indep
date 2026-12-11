@@ -1,0 +1,67 @@
+<% 
+    const _actions = typeof actions !== 'undefined' && Array.isArray(actions) ? actions : [];
+    const _modals = typeof modals !== 'undefined' && Array.isArray(modals)
+        ? modals
+        : (typeof modal !== 'undefined' && modal ? [modal] : []);
+%>
+
+<% if (typeof breadcrumb === 'undefined' || breadcrumb !== false) { %>
+    <div class="flex-shrink-0">
+        <%- include('./breadcrumb.ejs', { opciones: typeof breadcrumb !== 'undefined' && Array.isArray(breadcrumb) ? breadcrumb : [] }) %>
+    </div>
+<% } %>
+
+<div class="app-page-container bg-light rounded-4 border border-secondary-subtle shadow-sm">
+
+    <!-- Header fijo con título, descripción y botón opcional -->
+    <div class="flex-shrink-0 border-bottom border-secondary-subtle bg-body px-4 py-3">
+        <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap">
+            <div class="flex-grow-1 min-w-0">
+                <h4 class="mb-1 fw-bold text-primary-emphasis text-truncate">
+                    <%= typeof title !== 'undefined' ? title : 'Dashboard' %>
+                </h4>
+                <p class="mb-0 text-secondary small">
+                    <%= typeof description !== 'undefined' ? description : 'Bienvenido al dashboard' %>
+                </p>
+            </div>
+
+            <% if (typeof button !== 'undefined' && button && button.show !== false) { %>
+                <div class="flex-shrink-0">
+                    <%- include('./elements/button.ejs', {
+                        type: btn_type,
+                        label: btn_label,
+                        bg: btn_bg,
+                        icon: btn_icon,
+                        hoverBg: btn_hoverBg
+                    }) %>
+                </div>
+            <% } %>
+
+            <% if (_actions.length > 0 || _modals.length > 0) { %>
+                <% _actions.forEach(action => { %>
+                        <% if (action.modalId) { %>
+                            <button type="button"
+                                class="btn btn-sm <%= action.class || 'bg-guinda-claro hover-bg-guinda-oscuro text-white fw-semibold' %>"
+                                data-bs-toggle="dialog"
+                                data-bs-target="<%= '#' + action.modalId %>">
+                                <% if (action.icon) { %><i class="bi <%= action.icon %> me-1"></i><% } %><%= action.label %>
+                            </button>
+                        <% } %>
+                    <% }) %>
+                    <% _modals.forEach(modalConfig => { %>
+                        <%- include('./modal.ejs', modalConfig) %>
+                    <% }) %>
+            <% } %>
+        </div>
+    </div>
+
+    <!-- Contenido con scroll interno -->
+    <div class="app-page-body p-4">
+        <div class="app-page-scroll border border-1 border-secondary-subtle shadow-sm bg-body rounded-4 p-4">
+            <% if (typeof content !== 'undefined' && content) { %>
+                <%- content %>
+            <% } %>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,24 @@
+
+<% const items = (typeof opciones !== 'undefined' && Array.isArray(opciones)) ? opciones.filter(op => op && op.name) : []; %>
+<div class="mb-3">
+    <nav aria-label="breadcrumb" style="--bs-breadcrumb-divider: '›';">
+      <ol class="breadcrumb mb-0">
+        <% if (items.length === 0) { %>
+          <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+        <% } else { %>
+          <li class="breadcrumb-item">
+            <a class="breadcrumb-link" href="/dashboard">Dashboard</a>
+          </li>
+          <% items.forEach(function(op) { %>
+            <% if (op.active) { %>
+              <li class="breadcrumb-item active" aria-current="page"><%= op.name %></li>
+            <% } else { %>
+              <li class="breadcrumb-item">
+                <a class="breadcrumb-link" href="<%= op.href || '#' %>"><%= op.name %></a>
+              </li>
+            <% } %>
+          <% }); %>
+        <% } %>
+      </ol>
+    </nav>
+</div>

@@ -1,0 +1,141 @@
+<% if (steps && steps.length > 0) { %>
+    <div class="steps-list">
+        <% steps.forEach(step => {
+            const sectionsCount = Array.isArray(step.sections) ? step.sections.length : 0;
+            const isActive = step.active === true || step.active === 1 || step.active === '1';
+        %>
+            <article class="step-card <%= isActive ? '' : 'step-card--inactive' %>">
+                <header class="step-card-header">
+                    <div class="step-card-identity">
+                        <span class="step-number-badge">
+                            <i class="bi <%= step.icon || 'bi-layers' %>"></i>
+                            <%= 'Paso ' + step.step_number %>
+                        </span>
+                        <div class="step-card-heading">
+                            <h5 class="step-card-title mb-0"><%= step.title %></h5>
+                            <% if (step.code) { %>
+                                <span class="step-code-meta">
+                                    <i class="bi bi-code-slash"></i>
+                                    <%= step.code %>
+                                </span>
+                            <% } %>
+                        </div>
+                    </div>
+
+                    <div class="step-card-badges">
+                        <span class="step-status-pill <%= isActive ? 'step-status-pill--active' : 'step-status-pill--inactive' %>">
+                            <span class="step-status-dot"></span>
+                            <%= isActive ? 'Activo' : 'Inactivo' %>
+                        </span>
+                        <span class="step-sections-badge">
+                            <i class="bi bi-layout-text-sidebar-reverse"></i>
+                            <span><%= sectionsCount %></span>
+                            <%= sectionsCount === 1 ? 'Sección' : 'Secciones' %>
+                        </span>
+                    </div>
+                </header>
+
+                <div class="step-card-body">
+                    <form id="formEditarStep_<%= step.step_id %>" class="form-editar-step" data-step-id="<%= step.step_id %>">
+                        <input type="hidden" id="step_id_<%= step.step_id %>" name="step_id" value="<%= step.step_id %>">
+
+                        <div class="row g-3 align-items-stretch">
+                            <div class="col-12 col-md-9">
+                                <div class="row g-3">
+                                    <div class="col-12 col-md-4">
+                                        <%- include('../../components/elements/input.ejs', {
+                                            label: 'Código técnico:',
+                                            id: 'edit_step_code_' + step.step_id,
+                                            name: 'code',
+                                            placeholder: 'Ingrese un código',
+                                            type: 'text',
+                                            icon: '',
+                                            required: true,
+                                            autofocus: false,
+                                            value: step.code
+                                        }) %>
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <%- include('../../components/elements/input.ejs', {
+                                            label: 'Título:',
+                                            id: 'edit_step_title_' + step.step_id,
+                                            name: 'title',
+                                            placeholder: 'Ingrese un título',
+                                            type: 'text',
+                                            icon: '',
+                                            required: true,
+                                            autofocus: false,
+                                            value: step.title
+                                        }) %>
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <div class="step-checkbox-field">
+                                            <span class="form-label d-block">Estado:</span>
+                                            <div class="step-checkbox-box">
+                                                <%- include('../../components/elements/checkbox.ejs', {
+                                                    label: 'Activo',
+                                                    id: 'edit_step_active_' + step.step_id,
+                                                    name: 'active',
+                                                    value: '1',
+                                                    checked: step.active
+                                                }) %>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <%- include('../../components/elements/input.ejs', {
+                                            label: 'Encabezado corto:',
+                                            id: 'edit_step_kicker_' + step.step_id,
+                                            name: 'kicker',
+                                            placeholder: 'Ingrese un encabezado corto',
+                                            type: 'text',
+                                            icon: '',
+                                            required: true,
+                                            autofocus: false,
+                                            value: step.kicker
+                                        }) %>
+                                    </div>
+                                    <div class="col-12">
+                                        <%- include('../../components/elements/textarea.ejs', {
+                                            label: 'Descripción:',
+                                            id: 'edit_step_subtitle_' + step.step_id,
+                                            name: 'subtitle',
+                                            placeholder: 'Ingresa una descripción...',
+                                            row: 2,
+                                            required: false,
+                                            content: step.subtitle
+                                        }) %>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-3">
+                                <div class="step-action-panel">
+                                    <div class="step-action-info">
+                                        <span class="step-action-label">Acciones del paso</span>
+                                        <p class="step-action-hint mb-0">Actualiza la configuración y los textos visibles de este paso.</p>
+                                    </div>
+                                    <%- include('../../components/elements/button', {
+                                        type: 'submit',
+                                        label: 'Editar',
+                                        bg: 'bg-amarillo-oscuro',
+                                        icon: 'bi-pencil-square',
+                                        hoverBg: 'bg-guinda-claro'
+                                    }) %>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </article>
+        <% }) %>
+    </div>
+<% } else { %>
+    <div class="step-empty-state">
+        <div class="step-empty-icon">
+            <i class="bi bi-inbox"></i>
+        </div>
+        <h6 class="step-empty-title">No hay pasos dinámicos registrados</h6>
+        <p class="step-empty-text mb-0">Agrega un nuevo paso dinámico para comenzar a configurar la evaluación.</p>
+    </div>
+<% } %>

@@ -1,0 +1,13 @@
+<div class="form-check">
+  <input 
+    class="form-check-input" 
+    type="checkbox" 
+    value="<%= typeof value !== 'undefined' ? value : '1' %>" 
+    id="<%= id %>" 
+    name="<%= name %>"
+    <%= (typeof checked !== 'undefined' && (checked === true || checked === 'true' || checked === 1 || checked === '1')) ? 'checked' : '' %>
+  >
+  <label class="form-check-label" for="<%= id %>">
+    <%= label %>
+  </label>
+</div>

@@ -1,0 +1,106 @@
+<form id="formNuevoStep">
+    <div class="row">
+        <div class="col-sm-12 col-md-6">
+            <%- include('../../components/elements/input.ejs', {
+                label: 'Código del paso dinamico:',
+                id:'code_step',
+                name: 'code',
+                placeholder: 'Ingrese el código identificador del paso dinamico',
+                type:'text',
+                icon: '',
+                required: true,
+                autofocus: true
+            }) %>
+        </div>
+
+        <div class="col-sm-12 col-md-6">
+            <%- include('../../components/elements/input.ejs', {
+                label: 'Número de paso:',
+                id:'step_number',
+                name: 'step_number',
+                placeholder: '',
+                type:'number',
+                icon: '',
+                required: true,
+                autofocus: false,
+                value: maxStep + 1
+            }) %>
+        </div>
+
+        <div class="col-sm-12 col-md-12">
+            <%- include('../../components/elements/input.ejs', {
+                label: 'Titulo:',
+                id:'step_title',
+                name: 'title',
+                placeholder: 'Ingrese un titulo',
+                type:'text',
+                icon: '',
+                required: true,
+                autofocus: false
+            }) %>
+        </div>
+
+        <div class="col-sm-12 col-md-12">
+            <%- include('../../components/elements/textarea.ejs', {
+                label:'Descripción:',
+                id: 'step_subtitle',
+                name: 'subtitle',
+                placeholder: 'Ingresa una descripción....',
+                row:3,
+                required: false
+            }) %>
+        </div>
+
+        <div class="col-sm-12 col-md-12">
+            <%- include('../../components/elements/input.ejs', {
+                label: 'Encabezado corto:',
+                id:'step_kicker',
+                name: 'kicker',
+                placeholder: 'Ingrese un encabezado corto',
+                type:'text',
+                icon: '',
+                required: true,
+                autofocus: false
+            }) %>
+        </div>
+        
+        <div class="col-sm-12 col-md-6">
+            <%- include('../../components/elements/select.ejs', {
+                label: 'Tipo de renderizado',
+                id: 'render_id',
+                name: 'render_id',
+                text_option: 'Seleccione una opción',
+                data: renderType,
+                id_data: 'render_id',
+                name_data: 'name',
+                required: true
+            }) %> 
+        </div>
+
+        <div class="col-sm-12 col-md-6">
+            <%- include('../../components/elements/input.ejs', {
+                label: 'Ícono:',
+                id:'step_icon',
+                name: 'icon',
+                placeholder: 'bi-app',
+                type:'text',
+                icon: '',
+                required: false,
+                autofocus: false
+            }) %>
+        </div>
+    </div>
+     <div class="dialog-footer">
+        <button type="button" class="btn btn-modal-cancel" data-bs-dismiss="dialog">
+            <i class="bi bi-x-circle me-1"></i>Cancelar
+        </button>
+        <%- include('../../components/elements/button', {
+            type: 'submit',
+            label: 'Guardar',
+            bg: 'bg-guinda-claro',
+            icon: 'bi-floppy',
+            hoverBg: 'bg-guinda-oscuro'
+        }) %>
+    </div>
+</form>
+

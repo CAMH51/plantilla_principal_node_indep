@@ -1,0 +1,22 @@
+<aside class="sidebar" id="sidebar">
+    <ul class="sidebar-menu">
+        <li class="menu-title">Principal</li>
+        <li>
+            <a href="/dashboard" class="<%= //currentPath === '/dashboard' ? 'active' : '' %>">
+                <i class="bi bi-speedometer2"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+
+        <li class="menu-title">Cerrar Sesión</li>
+        <li>
+            <form action="/auth/logout" method="POST" class="m-0">
+                <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
+                <button type="submit" class="sidebar-logout-btn">
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Cerrar Sesión</span>
+                </button>
+            </form>
+        </li>
+    </ul>
+</aside>

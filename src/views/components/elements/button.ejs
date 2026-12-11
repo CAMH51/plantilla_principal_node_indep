@@ -1,0 +1,6 @@
+<button 
+type="<%= type %>" 
+class="btn <%= bg %> <%= typeof hoverBg !== 'undefined' && hoverBg ? 'hover-' + hoverBg : '' %> text-white fw-bold" 
+id="<%= typeof id !== 'undefined' ? id : '' %>">
+    <% if (typeof icon !== 'undefined' && icon) { %><i class="bi <%= icon %> me-2"></i><% } %><%= typeof label !== 'undefined' ? label : '' %>
+</button>

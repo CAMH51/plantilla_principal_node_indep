@@ -1,0 +1,10 @@
+<div class="form-field mb-3">
+  <label for="<%= id %>" class="form-label"><%- label %></label>
+    <textarea 
+        class="form-control" 
+        id="<%= id %>" 
+        name="<%= name %>" 
+        rows="<%= row %>"
+        <% if (typeof placeholder !== 'undefined' && placeholder) { %>placeholder="<%= placeholder %>"<% } %> 
+        <% if (typeof required !== 'undefined' && required) { %>required<% } %>><%= typeof content !== 'undefined' && content !== null ? content : '' %></textarea>
+</div>

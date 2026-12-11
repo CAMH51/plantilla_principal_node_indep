@@ -1,0 +1,13 @@
+<div class="form-field mb-3">
+  <label for="<%= id %>" class="form-label"><%- label %></label>
+  <select 
+  class="form-select <%= typeof clase !== 'undefined' ? clase : '' %>" id="<%= id %>" 
+  name="<%= name %>" 
+  <% if (typeof required !== 'undefined' && required) { %>required<% } %>>
+  <% if (typeof multiple !== 'undefined' && multiple) { %>multiple aria-label="Multiple select example"<% } %>>
+    <option value="" selected><%= text_option %></option>
+    <% (data || []).forEach( item => { %>
+        <option value="<%= item[id_data] %>"><%= item[name_data] %></option>
+    <% }) %>
+  </select>
+</div>

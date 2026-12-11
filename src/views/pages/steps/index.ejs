@@ -1,0 +1,49 @@
+<%- include('../../components/container.ejs',{
+    breadcrumb:[
+        {name:title, active:true}
+    ],
+    title:title,
+    description:description,
+    button:false,
+    content:include('./listado.ejs'),
+    //btn_type:'button',
+    //btn_label:'Agregar un nuevo paso dinámico',
+    //btn_bg:'bg-verde-claro',
+    //btn_icon:'bi-plus-circle',
+    //btn_hoverBg:'bg-verde-oscuro'
+    modal: {
+            modalId: 'modalNuevoStep',
+            title: 'Nuevo paso dinámico',
+            url: 'steps/form_nuevo.ejs',
+            label_btn: 'Agregar paso dinámico',
+            btnColor: 'bg-guinda-alto',
+            btnIcon: 'bi-plus-lg',
+            size:'xl'
+        }
+}) %>
+
+<script type="module" nonce="<%= nonce %>">
+    import { fetchData } from '/assets/js/fetchData.js';
+    import { showToast } from '/assets/js/toast.js?v=2';
+
+    $(function () {
+        const $formNuevo = $('#formNuevoStep');
+
+
+        $formNuevo.on('submit', async(e)=>{
+            e.preventDefault();
+
+            const formData = new FormData(e.currentTarget);
+
+            try {
+                const resp = await fetchData('/steps/new','POST',formData);
+
+                if(resp && res.success){
+                    console.log('Registro guardado con exito');
+                }
+            } catch (error) {
+                console.error(error.message);
+            }
+        });
+    });
+</script>

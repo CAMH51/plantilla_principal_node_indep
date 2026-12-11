@@ -1,0 +1,17 @@
+ <nav class="navbar navbar-custom">
+        <div class="d-flex align-items-center flex-nowrap w-100">
+            <!-- Toggle Sidebar -->
+            <button class="btn-toggle-sidebar me-3" id="toggleSidebar" title="Ocultar/Mostrar menú">
+                <i class="bi bi-list fs-5"></i>
+            </button>
+
+            <!-- Logo y Nombre -->
+            <%- include('../components/info_logo_nombre_app.ejs', {
+                logoPath: '/assets/img/Logo_horizontal_color_Mesa de trabajo 1.svg',
+                logoAlt: 'Logo indep',
+                appName: 'Sistema de evaluación de riesgo',
+            }) %>
+            <!-- Info Usuario -->
+            <%- include('../components/info_user_navbar.ejs',{ currentUser: (typeof currentUser !== 'undefined' && currentUser) ? currentUser.email : '' }) %>
+        </div>
+    </nav>
