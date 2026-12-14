@@ -1,6 +1,18 @@
 <button 
-type="<%= type %>" 
-class="btn <%= bg %> <%= typeof hoverBg !== 'undefined' && hoverBg ? 'hover-' + hoverBg : '' %> text-white fw-bold" 
-id="<%= typeof id !== 'undefined' ? id : '' %>">
-    <% if (typeof icon !== 'undefined' && icon) { %><i class="bi <%= icon %> me-2"></i><% } %><%= typeof label !== 'undefined' ? label : '' %>
+    type="<%= typeof type !== 'undefined' && type ? type : 'button' %>" 
+    class="btn <%= typeof bg !== 'undefined' ? bg : '' %> <%= typeof hoverBg !== 'undefined' && hoverBg ? 'hover-' + hoverBg : '' %> text-white fw-bold" 
+    id="<%= typeof id !== 'undefined' ? id : '' %>" 
+    <% if (typeof url !== 'undefined' && url) { %> data-url="<%= url %>" <% } %>
+>
+    <% if (typeof icon !== 'undefined' && icon) { %>
+        <i class="bi <%= icon %> me-2"></i>
+    <% } %>
+    <%= typeof label !== 'undefined' ? label : '' %>
 </button>
+
+
+<script type="module" nonce="<%= nonce %>">
+    document.querySelectorAll('button[data-url]').forEach(btn => {
+        btn.addEventListener('click', () => window.location.href = btn.dataset.url);
+    });
+</script>

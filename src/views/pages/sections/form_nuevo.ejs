@@ -1,0 +1,56 @@
+<form id="formNuevoStep">
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+            <%- include('../../components/elements/input.ejs', {
+                label: 'Nombre de la sección:',
+                id:'name_section',
+                name: 'name',
+                placeholder: 'Ingrese el nombre de la sección',
+                type:'text',
+                icon: '',
+                required: true,
+                autofocus: true
+            }) %>
+        </div>
+        <div class="col-sm-12 col-md-12">
+            <%- include('../../components/elements/select.ejs', {
+                label: 'Paso dinámico a relacionar',
+                id: 'step_id',
+                name: 'step_id',
+                text_option: 'Seleccione una opción',
+                data: steps,
+                id_data: 'step_id',
+                name_data: 'title',
+                required: true
+            }) %> 
+        </div>
+
+        <div class="col-sm-12 col-md-12">
+            <%- include('../../components/elements/input.ejs', {
+                label: 'Orden:',
+                id:'orden_section',
+                name: 'display_order',
+                placeholder: '',
+                type:'number',
+                icon: '',
+                required: true,
+                autofocus: false,
+            }) %>
+        </div>
+
+
+    </div>
+     <div class="dialog-footer">
+        <button type="button" class="btn btn-modal-cancel" data-bs-dismiss="dialog">
+            <i class="bi bi-x-circle me-1"></i>Cancelar
+        </button>
+        <%- include('../../components/elements/button', {
+            type: 'submit',
+            label: 'Guardar',
+            bg: 'bg-guinda-claro',
+            icon: 'bi-floppy',
+            hoverBg: 'bg-guinda-oscuro'
+        }) %>
+    </div>
+</form>
+

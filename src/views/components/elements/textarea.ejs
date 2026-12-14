@@ -6,5 +6,5 @@
         name="<%= name %>" 
         rows="<%= row %>"
         <% if (typeof placeholder !== 'undefined' && placeholder) { %>placeholder="<%= placeholder %>"<% } %> 
-        <% if (typeof required !== 'undefined' && required) { %>required<% } %>><%= typeof content !== 'undefined' && content !== null ? content : '' %></textarea>
+        <% if (typeof required !== 'undefined' && required) { %>required<% } %>><%= typeof value !== 'undefined' && value !== null ? value : '' %></textarea>
 </div>

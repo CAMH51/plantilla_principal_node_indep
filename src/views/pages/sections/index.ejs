@@ -1,0 +1,25 @@
+<%- include('../../components/container.ejs',{
+    breadcrumb:[
+        {name:'Pasos dinámicos',href:'/steps', active:false},
+        {name:title, active:true}
+    ],
+    title:title,
+    description:description,
+    button:false,
+    content:include('../../components/table.ejs',{
+        columns:[
+            {title:'Nombre',data:'name'},
+            {title:'Orden',data:'display_orden'},
+        ],
+        data:sections
+    }),
+    modal: {
+        modalId: 'modalNuevaSection',
+        title: 'Nueva sección dinámica',
+        url: 'sections/form_nuevo.ejs',
+        label_btn: 'Agregar sección dinámica',
+        btnColor: 'bg-guinda-alto',
+        btnIcon: 'bi-plus-lg',
+        size:'md'
+    }
+}) %>
