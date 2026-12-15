@@ -2,7 +2,8 @@ const {
     Step,
     Section,
     Field,
-    RenderType
+    RenderType,
+    FieldType
 } = require('../models');
 
 const listStep = async(req, res) =>{
@@ -10,15 +11,34 @@ const listStep = async(req, res) =>{
     const renderType = await RenderType.findAll();
 
     const steps = await Step.findAll({
-        include:[
-            {model:Section, as:'sections', include:[
-                {model:Field, as:'fields'}
-            ]}
+        include: [
+            {
+                model: RenderType,
+                as: 'renderType'
+            },
+            {
+                model: Section,
+                as: 'sections',
+                include: [
+                    {
+                        model: Field,
+                        as: 'fields',
+                        include: [
+                            {
+                                model: FieldType,
+                                as: 'fieldType'
+                            }
+                        ]
+                    }
+                ]
+            }
         ],
-        order:[['step_number','ASC']]
+        order: [
+            ['step_number', 'ASC'],
+            [{ model: Section, as: 'sections' }, 'display_order', 'ASC'],
+            [{ model: Section, as: 'sections' }, { model: Field, as: 'fields' }, 'display_order', 'ASC']
+        ]
     });
-
-    console.log('steps',steps);
 
     res.render('dashboard',{
         page:'steps/index',
@@ -48,7 +68,7 @@ const createStep = async(req, res) =>{
             fk_render_id: render_id ,
             icon:icon || 'bi-sliders',
             is_system:false,
-            is_active: true
+            active: true
         });
     
         return res.status(200).json({success:true,msg:'Paso agregado correctamente', data:created});
@@ -65,23 +85,24 @@ const updateStep = async(req, res) =>{
     }
 
     const {code,title,subtitle,kicker,render_id, icon, active} = req.body;
+    const isActive = ['1',1,'on','true',true].includes(active);
 
     const cleanCode = String(code || '').trim().toLocaleLowerCase().replace(/[^a-z0-9_-]/g, '_') || `step_custom_${Date.now()}`;
     try {
         
        const update = await step.update({
-            code:  cleanCode,
-            title: title,
-            subtitle: subtitle,
-            kicker: kicker,
-            fk_render_id:render_id,
-            icon: icon,
-            isActive: active === 'on' || active === 'true'
+            code: cleanCode,
+            title: String(title || '').trim(),
+            subtitle: String(subtitle || '').trim(),
+            kicker: String(kicker || '').trim(),
+            fk_render_id: render_id || step.fk_render_id,
+            icon: icon || step.icon,
+            active: isActive
         });
 
         return res.status(200).json({success:true,msg:'Paso actualizado correctamente', data:update});
     } catch (error) {
-        return res.status(500).json({success:false,msg:'Error al agregar el paso', error:error.message});
+        return res.status(500).json({success:false,msg:'Error al actualizar el paso', error:error.message});
     }
 
 }

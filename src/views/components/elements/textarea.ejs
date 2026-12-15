@@ -1,10 +1,18 @@
-<div class="form-field mb-3">
-  <label for="<%= id %>" class="form-label"><%- label %></label>
-    <textarea 
-        class="form-control" 
-        id="<%= id %>" 
-        name="<%= name %>" 
-        rows="<%= row %>"
-        <% if (typeof placeholder !== 'undefined' && placeholder) { %>placeholder="<%= placeholder %>"<% } %> 
-        <% if (typeof required !== 'undefined' && required) { %>required<% } %>><%= typeof value !== 'undefined' && value !== null ? value : '' %></textarea>
+<%
+  var className = typeof className !== 'undefined' ? className : 'form-control';
+  var labelClass = typeof labelClass !== 'undefined' ? labelClass : 'form-label';
+  var wrapperClass = typeof wrapperClass !== 'undefined' ? wrapperClass : 'mb-2';
+%>
+<div class="<%= wrapperClass %>">
+  <% if (label) { %>
+    <label class="<%= labelClass %>"><%= label %></label>
+  <% } %>
+  <textarea
+    id="<%= id %>"
+    name="<%= name %>"
+    rows="<%= row || 2 %>"
+    class="<%= className %>"
+    placeholder="<%= placeholder %>"
+    <%= required ? 'required' : '' %>
+  ></textarea>
 </div>

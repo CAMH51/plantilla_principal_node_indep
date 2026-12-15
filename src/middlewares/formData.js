@@ -4,7 +4,7 @@ const uploadNone = multer({
     limits:{
         fieldNameSize:255,
         fieldSize: 2 * 1024 * 1024,
-        fields: 10,
+        fields: 50,
         fileSize:0,
         files:0
     }
@@ -14,7 +14,7 @@ const upload = multer({
     limits:{
         fieldNameSize:255,
         fieldSize: 2 * 1024 * 1024,
-        fields: 10,
+        fields: 50,
         fileSize:5 * 1024 * 1024,
         files:1
     }

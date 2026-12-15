@@ -29,20 +29,45 @@
     $(function () {
         const $formNuevo = $('#formNuevoStep');
 
-
-        $formNuevo.on('submit', async(e)=>{
+        $formNuevo.on('submit', async (e) => {
             e.preventDefault();
 
             const formData = new FormData(e.currentTarget);
 
             try {
-                const resp = await fetchData('/steps/new','POST',formData);
+                const resp = await fetchData('/steps/new', 'POST', formData);
 
-                if(resp && res.success){
-                    console.log('Registro guardado con exito');
+                if (resp && resp.success) {
+                    showToast('Éxito', resp.msg || 'Paso agregado correctamente', 'success');
+                    setTimeout(() => window.location.reload(), 800);
+                } else {
+                    showToast('Error', resp?.msg || 'No se pudo guardar el paso', 'danger');
                 }
             } catch (error) {
                 console.error(error.message);
+                showToast('Error', error.message, 'danger');
+            }
+        });
+
+        $(document).on('submit', '.form-editar-step', async (e) => {
+            e.preventDefault();
+
+            const form = e.currentTarget;
+            const stepId = form.dataset.stepId;
+            const formData = new FormData(form);
+
+            try {
+                const resp = await fetchData(`/steps/${stepId}`, 'POST', formData);
+
+                if (resp && resp.success) {
+                    showToast('Éxito', resp.msg || 'Paso actualizado correctamente', 'success');
+                    setTimeout(() => window.location.reload(), 800);
+                } else {
+                    showToast('Error', resp?.msg || 'No se pudo actualizar el paso', 'danger');
+                }
+            } catch (error) {
+                console.error(error.message);
+                showToast('Error', error.message, 'danger');
             }
         });
     });

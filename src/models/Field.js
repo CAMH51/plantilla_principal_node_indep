@@ -11,14 +11,14 @@ const Field = sequelize.define('field',{
             type:DataTypes.STRING(120),
             allowNull: false,
             unique: true,
-            validate: {
+            /* validate: {
                 is: /^[a-z][a-z0-9_]*\.[a-zA-Z][a-zA-Z0-9_]*$/
-            }
+            } */
         },
-        fk_entity_scope_id:{
+/*         fk_entity_scope_id:{
             type:DataTypes.UUID,
             allowNull:false
-        },
+        }, */
         column_size:{
             type:DataTypes.INTEGER,
             allowNull:true
@@ -52,9 +52,9 @@ const Field = sequelize.define('field',{
             allowNull:false,
             defaultValue:true,
         },
-        // Referencia externa/normativa (sin FK local en PostgreSQL por ahora)
+        // Referencia a catálogo de normas (UUID de 36 caracteres)
         fk_norm_id:{
-            type:DataTypes.STRING(20),
+            type:DataTypes.UUID,
             allowNull:true
         },
         default_value:{
@@ -84,7 +84,7 @@ const Field = sequelize.define('field',{
         timestamps:true,
         indexes:[
             { fields: ['fk_section_id'] },
-            { fields: ['fk_entity_scope_id'] },
+            //{ fields: ['fk_entity_scope_id'] },
             { fields: ['fk_field_type_id'] },
             { fields: ['fk_origin_id'] },
             { fields: ['fk_section_id', 'display_order'] }

@@ -1,0 +1,169 @@
+<form id="formNuevoField">
+    <div class="row">
+        <div class="col-sm-12 col-md-4">
+            <%- include('../../components/elements/input.ejs', {
+                label: 'Nombre técnico:',
+                id:'field_key',
+                name: 'field_key',
+                placeholder: 'Ingrese el nombre técnico',
+                type:'text',
+                icon: '',
+                required: true,
+                autofocus: true
+            }) %>
+        </div>
+
+        <div class="col-sm-12 col-md-8">
+            <%- include('../../components/elements/input.ejs', {
+                label: 'Etiqueta visible:',
+                id:'label',
+                name: 'label',
+                placeholder: 'Ingrese una etiqueta',
+                type:'text',
+                icon: '',
+                required: true,
+                autofocus: false
+            }) %>
+        </div>
+        <div class="col-sm-12 col-md-12">
+            <%- include('../../components/elements/select.ejs', {
+                label: 'Sección a relacionar',
+               id: 'section_id',
+                name: 'section_id',
+                text_option: 'Seleccione una opción',
+                data: sections,
+                id_data: 'section_id',
+                name_data: 'name',
+                required: true
+            }) %> 
+        </div> 
+
+        <div class="col-sm-12 col-md-6">
+            <%- include('../../components/elements/select.ejs', {
+                label: 'Tamaño de rejilla (1 a 12 columnas):',
+               id: 'column_size',
+                name: 'column_size',
+                text_option: 'Seleccione una opción',
+                data: [
+                    {id_field:1,name:'1 columna'},
+                    {id_field:2,name:'2 columnas'},
+                    {id_field:3,name:'3 columnas'},
+                    {id_field:4,name:'4 columnas'},
+                    {id_field:5,name:'5 columnas'},
+                    {id_field:6,name:'6 columnas'},
+                    {id_field:7,name:'7 columnas'},
+                    {id_field:8,name:'8 columnas'},
+                    {id_field:9,name:'9 columnas'},
+                    {id_field:10,name:'10 columnas'},
+                    {id_field:11,name:'11 columnas'},
+                    {id_field:12,name:'12 columnas'},
+                ],
+                id_data: 'id_field',
+                name_data: 'name',
+                required: true
+            }) %> 
+        </div> 
+
+        <div class="col-sm-12 col-md-6">
+            <%- include('../../components/elements/input.ejs', {
+                label: 'Orden:',
+                id:'display_order',
+                name: 'display_order',
+                placeholder: '0',
+                type:'number',
+                icon: '',
+                required: true,
+                autofocus: false
+            }) %>
+        </div>
+
+
+        <div class="col-sm-12 col-md-4">
+            <%- include('../../components/elements/select.ejs', {
+                label: 'Tipo de campo:',
+               id: 'field_type_id',
+                name: 'field_type_id',
+                text_option: 'Seleccione una opción',
+                data: fieldTypes,
+                id_data: 'field_type_id',
+                name_data: 'name',
+                required: true
+            }) %> 
+        </div> 
+
+        <div class="col-sm-12 col-md-4">
+            <%- include('../../components/elements/select.ejs', {
+                label: 'Origen:',
+               id: 'origin_id',
+                name: 'origin_id',
+                text_option: 'Seleccione una opción',
+                data: origins,
+                id_data: 'origin_id',
+                name_data: 'name',
+                required: true
+            }) %> 
+        </div> 
+
+        <div class="col-sm-12 col-md-4">
+            <%- include('../../components/elements/select.ejs', {
+                label: 'Norma:',
+               id: 'norm_id',
+                name: 'norm_id',
+                text_option: 'Seleccione una opción',
+                data: norms,
+                id_data: 'norm_id',
+                name_data: 'name',
+                required: true
+            }) %> 
+        </div> 
+
+
+        <div class="col-sm-12 col-md-12">
+            <%- include('../../components/elements/textarea.ejs', {
+                label:'Opciones (si es select: una por línea clave=Etiqueta)',
+                id: 'options_json',
+                name: 'options_json',
+                placeholder: 'bajo=Bajo&#10;medio=Medio&#10;alto=Alto',
+                row:2,
+                required: false
+            }) %>
+        </div>
+
+        <div class="col-sm-12 col-md-12">
+            <%- include('../../components/elements/textarea.ejs', {
+                label:'Texto de ayuda:',
+                id: 'help_text',
+                name: 'help_text',
+                placeholder: 'Ingrese un texto de ayuda....',
+                row:3,
+                required: false
+            }) %>
+        </div>
+
+        <div class="col-sm-12 col-md-12">
+            <%- include('../../components/elements/checkbox.ejs', {
+                label: 'Campo obligatorio',
+                id: 'is_required',
+                name: 'is_required',
+                value: '1',
+                checked:false
+            }) %>
+        </div>
+
+
+    </div>
+     <div class="dialog-footer">
+        <button type="button" class="btn btn-modal-cancel" data-bs-dismiss="dialog">
+            <i class="bi bi-x-circle me-1"></i>Cancelar
+        </button>
+        <%- include('../../components/elements/button', {
+            type: 'submit',
+            label: 'Guardar',
+            bg: 'bg-guinda-claro',
+            icon: 'bi-floppy',
+            hoverBg: 'bg-guinda-oscuro',
+            url:null
+        }) %>
+    </div>
+</form>
+

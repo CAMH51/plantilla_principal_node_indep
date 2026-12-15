@@ -8,6 +8,7 @@ const RenderType = require('./catalogs/RenderType');
 const Origin = require('./catalogs/Origin');
 const FieldType = require('./catalogs/FieldType');
 const EntityScope = require('./catalogs/EntityScope');
+const Norm = require('./catalogs/Norm');
 
 // 1. RenderType <-> Step (1:N)
 RenderType.hasMany(Step, {
@@ -52,7 +53,7 @@ Field.belongsTo(Section, {
 });
 
 // 4. EntityScope <-> Field (1:N)
-EntityScope.hasMany(Field, {
+/* EntityScope.hasMany(Field, {
     foreignKey: { name: 'fk_entity_scope_id', allowNull: false },
     sourceKey: 'entity_scope_id',
     as: 'fields',
@@ -63,7 +64,7 @@ Field.belongsTo(EntityScope, {
     foreignKey: { name: 'fk_entity_scope_id', allowNull: false },
     targetKey: 'entity_scope_id',
     as: 'entityScope',
-});
+}); */
 
 // 5. FieldType <-> Field (1:N)
 FieldType.hasMany(Field, {
@@ -102,4 +103,5 @@ module.exports = {
     Origin,
     FieldType,
     EntityScope,
+    Norm
 };

@@ -9,9 +9,10 @@
     content:include('../../components/table.ejs',{
         columns:[
             {title:'Nombre',data:'name'},
-            {title:'Orden',data:'display_orden'},
+            {title:'Orden',data:'display_order'},
         ],
-        data:sections
+        data:sections,
+        idField:'section_id'
     }),
     modal: {
         modalId: 'modalNuevaSection',
@@ -23,3 +24,28 @@
         size:'md'
     }
 }) %>
+
+<script type="module" nonce="<%= nonce %>">
+    import { fetchData } from '/assets/js/fetchData.js';
+    import { showToast } from '/assets/js/toast.js?v=2';
+
+    $(function () {
+         const $formNuevo = $('#formNuevaSection');
+
+         $formNuevo.on('submit', async(e)=>{
+            e.preventDefault();
+
+            const formData = new FormData(e.currentTarget);
+
+            try {
+                const resp = await fetchData('/sections/new','POST',formData);
+
+                if(resp && resp.success){
+                    console.log('Registro guardado con exito');
+                }
+            } catch (error) {
+                console.error(error.message);
+            }
+         })
+    });
+</script>

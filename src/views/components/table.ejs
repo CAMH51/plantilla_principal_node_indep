@@ -1,9 +1,11 @@
-<table class="table table-hover table-hover">
+<table class="table table-hover">
   <thead>
     <tr>
+    <th scope="col">#</th>
     <% columns.forEach(col => {%>
         <th scope="col"><%= col.title %></th>
     <%})%>
+    <th scope="col">Opciones</th>
     </tr>
   </thead>
   <tbody class="table-group-divider">
@@ -13,7 +15,7 @@
           <% columns.forEach(col => {%>
             <td>
               <% if(col.type === 'boolean'){%>
-              <% const value = row[col.data] ?? row['active '] ?? row['is_active']; %>
+              <% const value = row[col.data] ?? row['active'] ?? row['is_active']; %>
               <% if (value === true || value === 1 || value === '1'){%>
                  <span class="badge bg-success">Activo</span> 
               <%}else{%>
@@ -25,7 +27,7 @@
             </td>
           <%})%>
           <td>
-              <a href="/edit/<%= row.id %>" class="btn btn-sm btn-primary">
+              <a href="/edit/<%= row[idField] %>" class="btn btn-sm btn-primary">
                 Editar
               </a>
           </td>
